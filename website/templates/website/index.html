@@ -1,0 +1,142 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saraswatinagar Institute</title>
+  <meta name="description" content="Tuition for Grades 1–12, IELTS, PTE, French, German and study abroad guidance for Japan and the UK.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'website/css/style.css' %}">
+  <script>window.API_BASE = "{{ API_BASE }}";</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="brand"><span class="brand-mark" id="brandMark">S</span><span id="brandName">Saraswatinagar</span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="links" id="links">
+      <a href="#programs">Programs</a>
+      <a href="#abroad">Study Abroad</a>
+      <a href="#about">About</a>
+      <a href="#stories">Stories</a>
+      <a href="#contact" class="btn btn-accent btn-sm">Enquire now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow" id="heroTagline">&nbsp;</span>
+        <h1 id="heroTitle" class="skeleton-text">Loading…</h1>
+        <p id="heroSub" class="lead"></p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-accent">Book a free counselling</a>
+          <a href="#programs" class="btn btn-ghost">Explore programs</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="arch" id="heroArch"><div class="arch-art">🎓</div></div>
+        <span class="chip c1">IELTS · PTE</span>
+        <span class="chip c2">🇯🇵 Japan &nbsp;🇬🇧 UK</span>
+        <span class="chip c3">Grades 1–12</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="container"><div class="stats" id="stats"></div></div>
+
+  <!-- PROGRAMS -->
+  <section id="programs">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow dark">Programs</span>
+        <h2>Everything a student needs, in one place</h2>
+        <p>From school subjects to international exams — choose a path and we'll guide the rest.</p>
+      </div>
+      <div class="tabs reveal" id="tabs" role="tablist"></div>
+      <div class="grid cards" id="serviceGrid"></div>
+    </div>
+  </section>
+
+  <!-- STUDY ABROAD -->
+  <section id="abroad" class="alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow dark">Study Abroad</span>
+        <h2>Your journey to Japan and the UK</h2>
+        <p>Honest advice, complete paperwork support and language preparation — from the first call to the flight.</p>
+      </div>
+      <div class="grid dest" id="destGrid"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container about-grid">
+      <div class="reveal">
+        <span class="eyebrow dark">About us</span>
+        <h2 id="aboutTitle"></h2>
+        <div id="aboutText" class="prose"></div>
+      </div>
+      <aside class="visit reveal">
+        <h3>Visit us</h3>
+        <ul id="visitList"></ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="stories" class="alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow dark">Student stories</span>
+        <h2>What our students say</h2>
+      </div>
+      <div class="grid quotes" id="quotes"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container contact-wrap reveal">
+      <div class="contact-info">
+        <span class="eyebrow">Get in touch</span>
+        <h2>Let's plan your next step</h2>
+        <p>Tell us what you're looking for and our counsellor will contact you shortly.</p>
+        <ul id="contactList"></ul>
+      </div>
+      <form id="inquiryForm" class="form" novalidate>
+        <div class="row">
+          <label>Full name *<input name="name" required autocomplete="name"></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+        </div>
+        <label>Email<input name="email" type="email" autocomplete="email"></label>
+        <label>I'm interested in<select name="interest" id="interestSelect"><option value="">Select…</option></select></label>
+        <label>Message<textarea name="message" rows="4"></textarea></label>
+        <button class="btn btn-accent" type="submit" id="submitBtn">Send message</button>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container foot-inner">
+    <div><strong id="footName"></strong><br><span id="footTag"></span></div>
+    <div class="social" id="social"></div>
+  </div>
+  <div class="container copy">© <span id="year"></span> <span id="footName2"></span>. All rights reserved.</div>
+</footer>
+
+<a id="wa" class="wa" target="_blank" rel="noopener" hidden aria-label="Chat on WhatsApp">💬</a>
+
+<script src="{% static 'website/js/app.js' %}"></script>
+</body>
+</html>

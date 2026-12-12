@@ -1,0 +1,39 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CMS · Saraswatinagar Institute</title>
+  <link rel="stylesheet" href="{% static 'cms/css/cms.css' %}">
+  <script>window.API_BASE = "{{ API_BASE }}";</script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand"><span class="logo sm">S</span> CMS</div>
+    <nav id="sideNav"></nav>
+    <div class="side-foot">
+      <a href="/" target="_blank" class="side-link">↗ View website</a>
+      <button class="side-link" id="logoutBtn">⎋ Log out</button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+      <h1 id="pageTitle"></h1>
+      <span class="muted" id="whoami"></span>
+    </header>
+    <main id="view" class="view"></main>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <div class="modal-head"><h2 id="modalTitle"></h2><button class="x" id="modalClose" aria-label="Close">✕</button></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts"></div>
+<script src="{% static 'cms/js/cms.js' %}"></script>
+</body>
+</html>
