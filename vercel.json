@@ -1,5 +1,0 @@
-{
-  "buildCommand": "node deploy/build-frontend.mjs",
-  "outputDirectory": "dist",
-  "framework": null
-}

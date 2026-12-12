@@ -4,4 +4,3 @@ django-cors-headers>=4.3
 mysqlclient>=2.2      # MySQL driver (if it fails to install on Windows, see README)
 Pillow>=10.0          # needed for ImageField uploads
 python-dotenv>=1.0     # load local environment variables from .env
-gunicorn>=22,<24       # production WSGI server on Railway

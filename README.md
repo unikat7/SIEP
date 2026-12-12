@@ -62,45 +62,8 @@ The project installs `mysqlclient` as its MySQL driver; on Windows, use a Python
 
 Try it: `curl http://127.0.0.1:8000/api/services/`
 
-## Deploy: Railway API + Vercel website and CMS
-
-The repository supports two Vercel static builds from the same GitHub repo. `vercel.json` runs `deploy/build-frontend.mjs`; set a different `FRONTEND_TARGET` in each Vercel project.
-
-### Railway backend
-
-1. Create a Railway project from this GitHub repository and add a Railway MySQL service.
-2. Deploy the Django service from the repository root. Railway uses the `Procfile` to start Gunicorn.
-3. Configure these variables on the Django service (use Railway's MySQL reference values, but map them to these names):
-
-   | Variable | Value |
-   |---|---|
-   | `DJANGO_SECRET_KEY` | A newly generated secret; store only in Railway variables |
-   | `DJANGO_DEBUG` | `0` |
-   | `DJANGO_ALLOWED_HOSTS` | The Railway API hostname, without `https://` |
-   | `MYSQL_DATABASE` | Railway MySQL database name |
-   | `MYSQL_USER` | Railway MySQL username |
-   | `MYSQL_PASSWORD` | Railway MySQL password |
-   | `MYSQL_HOST` | Railway MySQL host |
-   | `MYSQL_PORT` | Railway MySQL port |
-   | `CORS_ORIGINS` | Both Vercel origins, comma-separated, with no trailing slash |
-
-4. Run `python manage.py migrate` in the Railway service shell, then create the admin with `python manage.py createsuperuser`.
-5. After Vercel gives you the two domains, set `DJANGO_ALLOWED_HOSTS` and `CORS_ORIGINS` to their final values and redeploy.
-
-### Vercel frontends
-
-Create **two Vercel projects** from the same repository, both with the repository root as the Root Directory. The `vercel.json` build outputs a static site to `dist/`; the build script reads each project's environment variables:
-
-| Vercel project | `FRONTEND_TARGET` | `API_BASE_URL` | Additional variable |
-|---|---|---|---|
-| Website | `website` | `https://YOUR-RAILWAY-API-DOMAIN/api` | None |
-| CMS | `cms` | `https://YOUR-RAILWAY-API-DOMAIN/api` | `WEBSITE_URL=https://YOUR-WEBSITE-DOMAIN` |
-
-Set these variables for Production (and Preview if needed), then deploy each project. The CMS is served at its Vercel domain root, with its login page at `/login/`.
-
-Never put production credentials in Git, `.env.example`, or frontend environment variables. `API_BASE_URL` and `WEBSITE_URL` are public URLs, not secrets.
-
-**Uploaded images need separate production storage.** Railway's app filesystem is not durable by default, and this project does not yet configure object storage for `ImageField` uploads. Configure persistent media storage before relying on CMS image uploads.
+## Hosting frontend/CMS separately later
+Set `API_BASE_URL=https://api.yourdomain.com/api` and `CORS_ORIGINS=https://yourdomain.com`, `DJANGO_DEBUG=0`, and a real `DJANGO_SECRET_KEY`.
 
 ## Adding a new editable section
 1. Model in `api/models.py` → serializer → ViewSet → `router.register(...)` in `api/urls.py`
