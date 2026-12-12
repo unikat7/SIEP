@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CMS · Saraswatinagar Institute</title>
   <link rel="stylesheet" href="{% static 'cms/css/cms.css' %}">
-  <script>window.API_BASE = "{{ API_BASE }}";</script>
+  <script>window.API_BASE = "{{ API_BASE }}"; window.CMS_BASE = "/cms";</script>
 </head>
 <body>
 <div class="app">
@@ -12,7 +12,7 @@
     <div class="side-brand"><span class="logo sm">S</span> CMS</div>
     <nav id="sideNav"></nav>
     <div class="side-foot">
-      <a href="/" target="_blank" class="side-link">↗ View website</a>
+      <a href="{{ WEBSITE_URL }}" target="_blank" rel="noopener" class="side-link">↗ View website</a>
       <button class="side-link" id="logoutBtn">⎋ Log out</button>
     </div>
   </aside>

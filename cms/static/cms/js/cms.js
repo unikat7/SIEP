@@ -1,10 +1,12 @@
 /* CMS dashboard. Every action = an HTTP request to the API with the login token. */
 (() => {
   const API = (window.API_BASE || "/api").replace(/\/$/, "");
+  const CMS_BASE = String(window.CMS_BASE ?? "/cms").replace(/\/$/, "");
+  const cmsUrl = (path) => `${CMS_BASE}${path}` || "/";
   const $ = (s) => document.querySelector(s);
   const esc = (v = "") => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const token = () => localStorage.getItem("sn_token");
-  if (!token()) location.replace("/cms/login/");
+  if (!token()) location.replace(cmsUrl("/login/"));
 
   // ---- the one function that talks to the API --------------------------------
   async function api(path, { method = "GET", body } = {}) {
@@ -18,7 +20,7 @@
     return data;
   }
   const errText = (d) => !d ? "Request failed" : d.detail || Object.entries(d).map(([k, v]) => `${k}: ${[].concat(v).join(" ")}`).join(" · ");
-  function logout() { localStorage.removeItem("sn_token"); location.replace("/cms/login/"); }
+  function logout() { localStorage.removeItem("sn_token"); location.replace(cmsUrl("/login/")); }
 
   function toast(msg, err) {
     const t = document.createElement("div"); t.className = "toast" + (err ? " err" : ""); t.textContent = msg;
